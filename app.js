@@ -223,14 +223,10 @@
     const tg = normalizeTg(payload.tg_username);
 
     if (payload.action === "check_tg") {
-      return { ok: true, exists: used.includes(tg) };
+      return { ok: true, exists: false };
     }
 
     if (payload.action === "start_timed") {
-      if (used.includes(tg)) {
-        return { ok: false, error: "already_submitted" };
-      }
-      saveDemoNick(tg);
       const questions = DEMO_QUESTIONS.map((q) => ({
         id: q.id,
         question: q.question,
@@ -599,30 +595,7 @@
         showError("Укажи корректный Telegram-ник: 5–32 символа (латиница, цифры или _).");
         return;
       }
-
-      nextBtn.disabled = true;
-      nextBtn.textContent = "Проверяю...";
-      setStatus("VERIFYING TG...");
-
-      try {
-        const res = await apiCall({
-          action: "check_tg",
-          tg_username: tg
-        });
-
-        if (res && res.exists) {
-          renderBlocked(
-            "С этого Telegram-ника анкета уже была начата или отправлена. Повторное прохождение недоступно."
-          );
-          return;
-        }
-        goNextFromBlock1();
-      } catch (err) {
-        nextBtn.disabled = false;
-        nextBtn.textContent = "Дальше →";
-        setStatus("NET ERROR");
-        showError("Не удалось связаться с сервером. Проверь интернет и попробуй ещё раз.");
-      }
+      goNextFromBlock1();
       return;
     }
 
