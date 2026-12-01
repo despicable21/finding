@@ -14,7 +14,7 @@
 
   // Элементы DOM
   const stageEl = document.getElementById("stage");
-  const locBadgeEl = document.getElementById("loc-badge");
+  const hudHeaderEl = document.getElementById("hud-header");
   const demoBadgeEl = document.getElementById("demo-badge");
   const progressWrapEl = document.getElementById("progress-wrap");
   const progressLabelEl = document.getElementById("progress-label");
@@ -23,13 +23,13 @@
   const footerStatusEl = document.getElementById("footer-status");
   const honeypotEl = document.getElementById("honeypot");
 
-  // Определяем локацию из ?src=...
+  // Определяем локацию из ?src=... (в UI не показываем)
   const urlParams = new URLSearchParams(window.location.search);
   const rawSource = (urlParams.get("src") || "direct").trim().toLowerCase().slice(0, 40);
   const locationLabel = LOCATIONS[rawSource] || rawSource || "Прямой переход";
 
-  locBadgeEl.textContent = "LOC: " + locationLabel.toUpperCase();
   if (IS_DEMO) {
+    if (hudHeaderEl) hudHeaderEl.classList.remove("hidden");
     demoBadgeEl.classList.remove("hidden");
   }
 
